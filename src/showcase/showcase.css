@@ -1039,8 +1039,10 @@ a.sc-top-search {
 }
 
 /* Closing panel: GitHub link beside the main button. */
-.sc-slab .sc-btn-src {
+.sc-btn-src {
 	gap: 8px;
+}
+.sc-slab .sc-btn-src {
 	color: inherit;
 }
 .sc-sr {

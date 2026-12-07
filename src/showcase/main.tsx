@@ -121,8 +121,8 @@ function TopBar({ onSearch, home }: { onSearch?: () => void; home?: boolean }) {
 							<div className="sc-menu-feature">
 								<span className="sc-menu-label">The library</span>
 								<img src="/hero/cliff-poster.webp" alt="" />
-								<strong>Find your next steal.</strong>
-								<p>Every piece worked somewhere real first.</p>
+								<strong>Find your next favourite.</strong>
+								<p>Hand-picked, crafted from scratch.</p>
 								<a className="sc-btn" data-variant="light" href="#/" onClick={go("library")}>
 									See all {entries.length}
 								</a>
@@ -164,8 +164,8 @@ function Slab({ home }: { home?: boolean }) {
 		<div className="sc-slab-wrap">
 			<footer className="sc-slab">
 				<div className="sc-slab-cta">
-					<h2 className="sc-h2">Steal something good.</h2>
-					<p className="sc-lede">Don't copy like a fool. Take it apart, learn why it works, make it yours.</p>
+					<h2 className="sc-h2">Build something good.</h2>
+					<p className="sc-lede">Take a piece, make it yours, and share what you build with the community.</p>
 					<div className="sc-btns">
 						<a className="sc-btn" data-variant="light" href="#/" onClick={home ? jump("library") : undefined}>
 							Browse the library →
@@ -179,7 +179,7 @@ function Slab({ home }: { home?: boolean }) {
 					<span className="sc-mark">
 						<img alt="" className="sc-mark-glyph" src="/logo.png" width="24" height="24" />Steal like an artist
 					</span>
-					<span>{entries.length} pieces, stolen with care</span>
+					<span>{entries.length} pieces, crafted with care</span>
 				</div>
 			</footer>
 		</div>
@@ -214,9 +214,9 @@ function HeroMedia() {
 }
 
 const steps = [
-	["Spot it", "Something on a real site that works. Notice why it works."],
-	["Rebuild it", "From scratch, as a React component. Lose the logo, keep the feel."],
-	["Make it yours", "Drop it into your project, or hand the prompt to your agent. Change it until nobody can tell where it came from."],
+	["Spot it", "An idea worth building. Notice what makes it feel good."],
+	["Craft it", "From scratch, as a React component, until it feels just right."],
+	["Share it", "Open source, with a prompt to rebuild it. The best pieces make the library."],
 ];
 
 const REPO = "https://github.com/HemVaria/steal-like-an-artist";
@@ -279,17 +279,17 @@ function Library({ focusSearch }: { focusSearch: boolean }) {
 				<div className="sc-cover-inner">
 				<div className="sc-intro">
 					<h1 className="sc-title">
-						Good <em className="sc-accent">artists</em> borrow.
+						Making the internet a little <em className="sc-accent">less boring</em>
 						<br />
-						Great ones <em className="sc-accent">steal.</em>
+						<em className="sc-accent">together.</em>
 					</h1>
-					<p className="sc-lede">A small gallery of interface pieces that worked somewhere real, taken apart and rebuilt for you to take.</p>
+					<p className="sc-lede">Because why not? Original React components crafted from scratch, and an open community for builders who refuse to ship generic interfaces.</p>
 					<div className="sc-btns">
 						<a className="sc-btn" data-variant="light" href="#/" onClick={jump("library")}>
-							Start stealing →
+							Explore components →
 						</a>
-						<a className="sc-btn" data-variant="ghost" href="#/" onClick={jump("how")}>
-							How it's made
+						<a className="sc-btn sc-btn-src" data-variant="ghost" href={REPO} target="_blank" rel="noopener noreferrer">
+							<GitHubIcon /> Join the community<span className="sc-sr"> on GitHub (opens in a new tab)</span>
 						</a>
 					</div>
 					</div>
@@ -300,7 +300,7 @@ function Library({ focusSearch }: { focusSearch: boolean }) {
 				<div className="sc-head-row">
 					<div>
 						<h2 className="sc-h2">The library</h2>
-						<p className="sc-lede">Not a museum of failure. A gallery of things that worked.</p>
+						<p className="sc-lede">The best of the bunch, hand-picked and crafted from scratch.</p>
 					</div>
 					<label className="sc-search">
 						<SearchIcon />
@@ -331,8 +331,8 @@ function Library({ focusSearch }: { focusSearch: boolean }) {
 
 				<section className="sc-section sc-split" id="how">
 					<div>
-						<h2 className="sc-h2">Steal, strip, ship.</h2>
-						<p className="sc-lede">Nothing here started from a blank page. That's the point.</p>
+						<h2 className="sc-h2">Craft, share, ship.</h2>
+						<p className="sc-lede">Every piece is built by hand, then shared with everyone.</p>
 					</div>
 					<ol className="sc-steps">
 						{steps.map(([title, text], i) => (

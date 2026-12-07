@@ -1,0 +1,571 @@
+/* Clothing Rail. Every class is prefixed crail- so it can't clash elsewhere.
+   Theme it by overriding the --crail-* colours on .crail (or on any parent). */
+.crail {
+	--crail-bg: #ffffff;
+	--crail-fg: #0a0a0a;
+	--crail-muted: #737373;
+	--crail-card: #ffffff;
+	--crail-ring: #0a0a0a;
+	--crail-steel: #8a8f98;
+	position: relative;
+	isolation: isolate;
+	width: 100%;
+	overflow: hidden;
+	background: var(--crail-bg);
+	color: var(--crail-fg);
+	font-family: inherit;
+}
+.crail *,
+.crail-dialog * {
+	box-sizing: border-box;
+}
+.crail p,
+.crail h2,
+.crail-dialog p,
+.crail-dialog h3,
+.crail-dialog ul {
+	margin: 0;
+}
+.crail-defs {
+	position: absolute;
+	width: 0;
+	height: 0;
+}
+.crail-wash {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+	background: radial-gradient(120% 70% at 18% 0%, color-mix(in oklab, var(--crail-fg) 7%, transparent), transparent 62%),
+		linear-gradient(to bottom, transparent 55%, color-mix(in oklab, var(--crail-fg) 5%, transparent));
+}
+
+/* Heading */
+.crail-head {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 32px 24px 0;
+	text-align: center;
+}
+.crail-eyebrow {
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+	letter-spacing: 0.28em;
+	color: var(--crail-muted);
+}
+.crail-heading {
+	font-size: 24px;
+	line-height: 32px;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+	text-wrap: balance;
+}
+@media (min-width: 640px) {
+	.crail-heading {
+		font-size: 30px;
+		line-height: 36px;
+	}
+}
+
+/* Stage and rail */
+.crail-stage {
+	position: relative;
+	width: 100%;
+	margin-top: 20px;
+	overflow-x: clip;
+	touch-action: pan-y;
+	user-select: none;
+	-webkit-user-select: none;
+}
+.crail-rail {
+	position: absolute;
+	left: 0;
+	right: 0;
+	pointer-events: none;
+}
+.crail-rail-shadow {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 12px;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--crail-fg) 10%, transparent);
+	filter: blur(5px);
+}
+.crail-rail-bar,
+.crail-rail-brush {
+	position: absolute;
+	inset: 0;
+	border-radius: 999px;
+}
+.crail-rail-bar {
+	background: linear-gradient(to bottom, color-mix(in oklab, var(--crail-steel) 35%, white) 0%, white 18%,
+		color-mix(in oklab, var(--crail-steel) 70%, white) 38%, var(--crail-steel) 62%, color-mix(in oklab, var(--crail-steel) 55%, black) 100%);
+	box-shadow: 0 1px 0 color-mix(in oklab, var(--crail-fg) 18%, transparent);
+}
+.crail-rail-brush {
+	opacity: 0.4;
+	mix-blend-mode: overlay;
+	background: repeating-linear-gradient(90deg, transparent 0 2px, color-mix(in oklab, white 40%, transparent) 2px 3px, transparent 3px 7px);
+}
+.crail-bracket {
+	position: absolute;
+	top: 50%;
+	width: 16px;
+	height: 28px;
+	transform: translateY(-50%);
+	border-radius: 3px;
+	background: linear-gradient(to right, color-mix(in oklab, var(--crail-steel) 60%, white), var(--crail-steel) 55%, color-mix(in oklab, var(--crail-steel) 60%, black));
+	box-shadow: 0 3px 6px color-mix(in oklab, var(--crail-fg) 18%, transparent);
+}
+.crail-bracket span {
+	position: absolute;
+	left: 50%;
+	width: 4px;
+	height: 4px;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	background: color-mix(in oklab, var(--crail-fg) 35%, transparent);
+}
+.crail-bracket span:first-child {
+	top: 4px;
+}
+.crail-bracket span:last-child {
+	bottom: 4px;
+}
+
+/* One hanging piece. Its transforms are written by the physics loop. */
+.crail-piece {
+	position: absolute;
+	left: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 12px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	outline: none;
+	-webkit-tap-highlight-color: transparent;
+}
+.crail-piece:focus-visible {
+	outline: 2px solid var(--crail-ring);
+	outline-offset: 4px;
+}
+.crail-fill {
+	position: absolute;
+	inset: 0;
+	display: block;
+}
+.crail-noevents {
+	pointer-events: none;
+}
+.crail-photobox {
+	position: absolute;
+	top: 8%;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	display: block;
+}
+.crail-shadow {
+	background: black;
+	opacity: 0.16;
+}
+.crail-3d {
+	transform-style: preserve-3d;
+	border-radius: 8px;
+}
+.crail-face {
+	backface-visibility: hidden;
+	-webkit-backface-visibility: hidden;
+}
+.crail-face[data-back] {
+	transform: rotateY(180deg);
+}
+.crail-drape {
+	transform-origin: top;
+	transform: skewX(var(--crail-drape, 0deg));
+}
+.crail-drape[data-back] {
+	transform: skewX(calc(var(--crail-drape, 0deg) * -1));
+}
+.crail-shade {
+	pointer-events: none;
+	background: black;
+	opacity: var(--crail-shade, 0.2);
+}
+.crail-layer {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+.crail-layer[data-matte] {
+	color: color-mix(in oklab, var(--crail-fg) 85%, transparent);
+}
+.crail-photo {
+	position: absolute;
+	top: 8%;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	width: 100%;
+	height: 92%;
+	object-fit: contain;
+	object-position: top;
+	pointer-events: none;
+	user-select: none;
+}
+.crail-photo[data-full] {
+	top: 0;
+	height: 100%;
+}
+
+/* Hang tag */
+.crail-tag {
+	position: absolute;
+	left: 50%;
+	transform-origin: top;
+	pointer-events: none;
+}
+.crail-tag-string {
+	display: block;
+	width: 1px;
+	height: 14px;
+	transform: translateX(3px);
+	background: color-mix(in oklab, var(--crail-fg) 35%, transparent);
+}
+.crail-tag-card {
+	position: relative;
+	display: block;
+	transform: translateX(calc(-50% + 3px));
+	padding: 8px 6px 4px;
+	border: 1px solid color-mix(in oklab, var(--crail-fg) 10%, transparent);
+	border-radius: 3px;
+	background: var(--crail-card);
+	color: var(--crail-fg);
+	font-size: 9px;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.025em;
+	white-space: nowrap;
+	box-shadow: 0 2px 6px color-mix(in oklab, var(--crail-fg) 18%, transparent);
+}
+.crail-tag-card::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 50%;
+	width: 3px;
+	height: 3px;
+	transform: translateX(-50%);
+	border-radius: 50%;
+	background: color-mix(in oklab, var(--crail-fg) 30%, transparent);
+}
+
+/* Carousel dots (narrow screens) */
+.crail-dots {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	justify-content: center;
+	gap: 6px;
+	margin-top: 4px;
+}
+.crail-dots button {
+	position: relative;
+	width: 6px;
+	height: 6px;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: color-mix(in oklab, var(--crail-fg) 25%, transparent);
+	cursor: pointer;
+	transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1), background-color 300ms;
+}
+/* Bigger touch target than the 6px dot. */
+.crail-dots button::after {
+	content: "";
+	position: absolute;
+	inset: -10px -3px;
+}
+.crail-dots button[aria-current="true"] {
+	width: 24px;
+	background: var(--crail-fg);
+}
+.crail-dots button:focus-visible {
+	outline: 2px solid var(--crail-ring);
+	outline-offset: 2px;
+}
+@media (hover: hover) {
+	.crail-dots button:not([aria-current="true"]):hover {
+		background: color-mix(in oklab, var(--crail-fg) 45%, transparent);
+	}
+}
+
+/* Caption */
+.crail-foot {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 16px;
+	padding: 16px 24px 32px;
+	text-align: center;
+}
+.crail-caption {
+	min-height: 3.25rem;
+}
+.crail-caption-title {
+	font-size: 14px;
+	line-height: 20px;
+	font-weight: 500;
+	animation: crail-fade 300ms ease-out both;
+}
+.crail-caption-text {
+	max-width: 42ch;
+	margin: 4px auto 0 !important;
+	font-size: 13px;
+	line-height: 1.625;
+	color: var(--crail-muted);
+}
+@keyframes crail-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Detail view: a native modal dialog covering the viewport. */
+/* Lives inside .crail in the DOM, so it inherits the --crail-* theme even in the top layer. */
+.crail-dialog {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 24px;
+	border: 0;
+	background: transparent;
+	color: var(--crail-fg);
+	overflow-y: auto;
+}
+.crail-dialog[open] {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.crail-dialog:modal {
+	overscroll-behavior: contain;
+}
+.crail-dialog::backdrop {
+	background: transparent;
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+.crail-scrim {
+	position: fixed;
+	inset: 0;
+	background: color-mix(in oklab, var(--crail-bg) 90%, transparent);
+	backdrop-filter: blur(24px);
+	-webkit-backdrop-filter: blur(24px);
+	opacity: 0;
+	transition: opacity 300ms ease;
+}
+.crail-close {
+	position: fixed;
+	top: 20px;
+	right: 20px;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: var(--crail-muted);
+	font: inherit;
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.025em;
+	cursor: pointer;
+	opacity: 0;
+	transition: opacity 300ms ease, color 150ms ease, transform 140ms ease-out;
+}
+.crail-close:active {
+	transform: scale(0.96);
+}
+.crail-close:focus-visible,
+.crail-sides button:focus-visible {
+	outline: 2px solid var(--crail-ring);
+	outline-offset: 2px;
+}
+.crail-dialog[data-shown] .crail-scrim,
+.crail-dialog[data-shown] .crail-close {
+	opacity: 1;
+}
+.crail-detail {
+	position: relative;
+	display: grid;
+	align-items: center;
+	gap: 40px;
+	width: 100%;
+	max-width: 64rem;
+	padding-top: 40px;
+}
+@media (min-width: 768px) {
+	.crail-detail {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+	}
+}
+.crail-figure {
+	position: relative;
+	height: min(62vh, 560px);
+	max-height: 100%;
+	aspect-ratio: 200 / 310;
+	margin: 0 auto;
+	transform-origin: top;
+}
+.crail-rope {
+	position: absolute;
+	left: 50%;
+	width: 3px;
+	height: 40vh;
+	transform: translateX(-50%);
+	border-radius: 999px;
+	background: linear-gradient(to right, color-mix(in oklab, var(--crail-steel) 50%, white), var(--crail-steel), color-mix(in oklab, var(--crail-steel) 50%, black));
+}
+.crail-spinner {
+	position: absolute;
+	inset: 0;
+	perspective: 1400px;
+	cursor: grab;
+	touch-action: pan-y;
+}
+.crail-spinner:active {
+	cursor: grabbing;
+}
+.crail-info {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	text-align: center;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity 500ms ease 150ms, transform 500ms cubic-bezier(0.23, 1, 0.32, 1) 150ms;
+}
+.crail-dialog[data-shown] .crail-info {
+	opacity: 1;
+	transform: none;
+}
+.crail-count {
+	font-family: ui-monospace, "SF Mono", Menlo, monospace;
+	font-size: 11px;
+	letter-spacing: 0.2em;
+	color: var(--crail-muted);
+}
+.crail-title {
+	font-size: 24px;
+	line-height: 32px;
+	font-weight: 500;
+	letter-spacing: -0.025em;
+}
+.crail-desc {
+	font-size: 14px;
+	line-height: 1.625;
+	color: var(--crail-muted);
+}
+.crail-chips {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 8px;
+	padding: 0;
+	list-style: none;
+}
+.crail-chips li {
+	padding: 4px 12px;
+	border: 1px solid color-mix(in oklab, var(--crail-fg) 12%, transparent);
+	border-radius: 999px;
+	font-size: 12px;
+	color: var(--crail-muted);
+}
+.crail-sides {
+	display: inline-flex;
+	justify-content: center;
+	gap: 24px;
+	margin-top: 8px;
+}
+.crail-sides button {
+	position: relative;
+	padding: 0 0 6px;
+	border: 0;
+	background: none;
+	color: var(--crail-muted);
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+.crail-sides button::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 1px;
+	background: var(--crail-fg);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.crail-sides button[aria-pressed="true"] {
+	color: var(--crail-fg);
+}
+.crail-sides button[aria-pressed="true"]::after {
+	transform: scaleX(1);
+}
+@media (hover: hover) {
+	.crail-close:hover,
+	.crail-sides button:hover {
+		color: var(--crail-fg);
+	}
+}
+@media (min-width: 640px) {
+	.crail-title {
+		font-size: 30px;
+		line-height: 36px;
+	}
+}
+@media (min-width: 768px) {
+	.crail-info {
+		text-align: left;
+	}
+	.crail-chips,
+	.crail-sides {
+		justify-content: flex-start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.crail-caption-title {
+		animation: none;
+	}
+	.crail-scrim,
+	.crail-close,
+	.crail-info,
+	.crail-sides button::after,
+	.crail-dots button {
+		transition: none;
+	}
+}
