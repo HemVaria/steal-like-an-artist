@@ -279,7 +279,9 @@ function Library({ focusSearch }: { focusSearch: boolean }) {
 				<div className="sc-cover-inner">
 				<div className="sc-intro">
 					<h1 className="sc-title">
-						Making the internet a little <em className="sc-accent">less boring</em>
+						Making the internet
+						<br />
+						a little <em className="sc-accent">less boring</em>
 						<br />
 						<em className="sc-accent">together.</em>
 					</h1>
