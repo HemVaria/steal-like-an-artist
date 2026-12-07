@@ -8,8 +8,8 @@ export const meta = {
 };
 
 const season: RailGarment[] = [
-	{ id: "tee-smirk", name: "Graphic tee · Smirk", kind: "tee", color: "#1F2125", tag: "$54", description: "Washed black tee with a face that knows exactly what you did. Flip it round to see the back.", details: ["240 gsm", "Regular fit", "Photo print"], printImage: "/rail/smirk.webp", print: "I SAW WHAT YOU DID", backPrint: "AND I'M\nNOT TELLING" },
 	{ id: "tee-blush", name: "Graphic tee · Blush", kind: "tee", color: "#F6DCE3", tag: "$50", description: "Soft pink tee with a cat in a cap and glasses who is ready to rock.", details: ["240 gsm", "Relaxed fit", "Photo print"], printImage: "/rail/cat.webp", backPrint: "ROCK ON" },
+	{ id: "tee-smirk", name: "Graphic tee · Smirk", kind: "tee", color: "#1F2125", tag: "$54", description: "Washed black tee with a face that knows exactly what you did. Flip it round to see the back.", details: ["240 gsm", "Regular fit", "Photo print"], printImage: "/rail/smirk.webp", print: "I SAW WHAT YOU DID", backPrint: "AND I'M\nNOT TELLING" },
 	{ id: "tee-bone", name: "Heavyweight tee · Bone", kind: "tee", color: "#EFEBE2", tag: "$48", description: "240 gsm organic cotton with the oldest excuse in the book across the chest.", details: ["240 gsm", "Regular fit", "Screen print"], print: "IT WORKS ON\nMY MACHINE", backPrint: "SHIP IT\nFRIDAY" },
 	{ id: "tee-ink", name: "Graphic tee · Ink", kind: "tee", color: "#16181B", tag: "$52", description: "Washed black tee, screen printed front and back.", details: ["240 gsm", "Regular fit", "Screen print"], print: "git push\n--force", backPrint: "SORRY\nTEAM" },
 	{ id: "shirt-sky", name: "Oxford shirt · Sky", kind: "shirt", color: "#A3D3EB", trim: "#F4F1EA", tag: "$74", description: "Pale blue oxford with a button-down collar and two chest pockets.", details: ["Oxford cotton", "Button-down", "Two pockets"] },
