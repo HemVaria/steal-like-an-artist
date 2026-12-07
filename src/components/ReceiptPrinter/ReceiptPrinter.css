@@ -1,0 +1,90 @@
+.receipt-printer { position: relative; view-timeline: --receipt block; }
+.rp-machine {
+	position: relative;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	height: 56px;
+	padding: 0 22px 10px;
+	border-radius: 16px;
+	background: #222727;
+	color: #fff;
+	font-size: 12px;
+	box-shadow: 0 18px 30px -22px #263a3290;
+}
+.rp-slot {
+	position: absolute;
+	left: 16px;
+	right: 16px;
+	bottom: 10px;
+	height: 5px;
+	border-radius: 999px;
+	background: #0f1212;
+	box-shadow: inset 0 1px 2px #000;
+}
+.rp-status {
+	position: absolute;
+	top: 14px;
+	left: 22px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+.rp-status-work { opacity: 0; }
+.rp-status-done { color: #b9d7c2; }
+.rp-spin {
+	width: 11px;
+	height: 11px;
+	border: 1.5px solid #ffffff40;
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: rp-spin 700ms linear infinite;
+}
+@keyframes rp-spin { to { transform: rotate(360deg); } }
+/* Paper hangs from the slot; the shadow follows the torn edge. */
+.rp-output {
+	margin: -16px 18px 0;
+	padding-top: 16px;
+	overflow: hidden;
+	filter: drop-shadow(0 14px 18px #263a3226);
+}
+.rp-paper { background: #fff; }
+
+/* Desktop: GSAP scrubs the paper; status follows its progress. */
+.receipt-printer[data-gsap] .rp-status-done { opacity: 0; transform: translateY(4px); }
+.receipt-printer[data-gsap] .rp-status { transition: opacity 160ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.receipt-printer[data-state="working"] .rp-status-work { opacity: 1; }
+.receipt-printer[data-state="done"] .rp-status-done { opacity: 1; transform: none; }
+
+/* Phones: native scroll-driven animation, no JS. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) and (max-width: 800px) {
+		.rp-paper,
+		.rp-status-work,
+		.rp-status-done {
+			animation-timing-function: linear;
+			animation-fill-mode: both;
+			animation-timeline: --receipt;
+			animation-range: entry 10% entry 75%;
+		}
+		.rp-paper { animation-name: rp-feed; }
+		.rp-status-work { animation-name: rp-work; }
+		.rp-status-done { animation-name: rp-done; }
+	}
+}
+/* Feeds in ticks, like a real thermal printer. */
+@keyframes rp-feed {
+	0%, 7% { transform: translateY(-100%); }
+	10%, 17% { transform: translateY(-91%); }
+	20%, 27% { transform: translateY(-81%); }
+	30%, 37% { transform: translateY(-70%); }
+	40%, 47% { transform: translateY(-58%); }
+	50%, 57% { transform: translateY(-45%); }
+	60%, 67% { transform: translateY(-32%); }
+	70%, 77% { transform: translateY(-20%); }
+	80%, 87% { transform: translateY(-10%); }
+	90%, 95% { transform: translateY(-3%); }
+	100% { transform: translateY(0); }
+}
+@keyframes rp-work { 0% { opacity: 0; } 4%, 92% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes rp-done { 0%, 95% { opacity: 0; transform: translateY(4px); } 100% { opacity: 1; transform: none; } }

@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+media/
+
+# Local notes and tool config
+CLAUDE.md
+.claude/
+.impeccable/
+notes/
+# Secrets
+.env
+.env.*
