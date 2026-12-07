@@ -265,7 +265,22 @@ html[data-demo] body {
 	background: rgb(10 10 10 / 0.05);
 	color: inherit;
 	cursor: pointer;
-	transition: background-color 160ms var(--sc-ease);
+	transition: background-color 160ms var(--sc-ease), transform 140ms var(--sc-ease);
+}
+/* The search button and the GitHub link share this round style. */
+a.sc-top-search {
+	text-decoration: none;
+}
+.sc-top-search:active {
+	transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+	.sc-top-search:hover {
+		background: rgb(10 10 10 / 0.1);
+	}
+	.sc-top[data-over] .sc-top-search:hover {
+		background: rgb(255 255 255 / 0.24);
+	}
 }
 .sc-top[data-over] .sc-top-search {
 	background: rgb(255 255 255 / 0.14);
@@ -1021,4 +1036,18 @@ html[data-demo] body {
 	.sc-demo {
 		padding: 20px;
 	}
+}
+
+/* Closing panel: GitHub link beside the main button. */
+.sc-slab .sc-btn-src {
+	gap: 8px;
+	color: inherit;
+}
+.sc-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
 }
