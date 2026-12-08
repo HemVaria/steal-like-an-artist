@@ -62,7 +62,8 @@ html[data-demo] body {
 	width: 100%;
 }
 .sc-demo[data-thumb] > * > :not(:first-child) {
-	display: none;
+	/* !important: demos may set an inline display on their variations */
+	display: none !important;
 }
 /* Scroll-driven demos get room above and below so the effect can play. */
 .sc-demo[data-scroll] {

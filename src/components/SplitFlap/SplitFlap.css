@@ -1,0 +1,107 @@
+.sfl-wrap { container-type: inline-size; text-align: center; }
+
+.sfl-board {
+	--sfl-housing: linear-gradient(#1b1b1d, #101011);
+	--sfl-edge: #000;
+	--sfl-rim: rgba(255, 255, 255, 0.08);
+	--sfl-top: linear-gradient(#303034, #222225);
+	--sfl-bot: linear-gradient(#1b1b1e, #28282c);
+	--sfl-ink: #f3e3a6;
+	--sfl-split: rgba(0, 0, 0, 0.85);
+	--sfl-shade: #000;
+	/* Shrinks the glyph so n cells always fit the container (cell 0.62em + gap 0.06em, plus padding). */
+	font-size: min(var(--sfl-size, 56px), calc(100cqw / (var(--sfl-n, 8) * 0.68 + 1.4)));
+	display: inline-flex;
+	flex-direction: column;
+	gap: 0.07em;
+	padding: 0.3em 0.35em;
+	border-radius: 0.22em;
+	background: var(--sfl-housing);
+	box-shadow: 0 0 0 1px var(--sfl-edge), inset 0 1px 0 var(--sfl-rim), 0 0.3em 0.8em rgba(0, 0, 0, 0.35);
+	font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Roboto Mono", "Courier New", monospace;
+	font-weight: 700;
+	color: var(--sfl-ink);
+}
+.sfl-board[data-theme="light"] {
+	--sfl-housing: linear-gradient(#f1ede2, #e2dccd);
+	--sfl-edge: #b9b09b;
+	--sfl-rim: rgba(255, 255, 255, 0.9);
+	--sfl-top: linear-gradient(#ffffff, #f3efe4);
+	--sfl-bot: linear-gradient(#ebe6d9, #f7f4eb);
+	--sfl-ink: #1d1b17;
+	--sfl-split: rgba(60, 50, 30, 0.45);
+	--sfl-shade: #3a3224;
+}
+
+.sfl-line { display: flex; gap: 0.06em; }
+
+.sfl-cell {
+	position: relative;
+	flex: none;
+	width: 0.62em;
+	height: 1.1em;
+	perspective: 6em;
+	line-height: 1;
+	font-size: 1em;
+	border-radius: 0.06em;
+}
+/* hairline across the middle, with a faint highlight under it */
+.sfl-cell::after {
+	content: "";
+	position: absolute;
+	inset: calc(50% - 0.015em) 0 auto;
+	height: 0.03em;
+	background: var(--sfl-split);
+	box-shadow: 0 0.015em 0 var(--sfl-rim);
+	z-index: 5;
+}
+
+.sfl-half {
+	position: absolute;
+	left: 0;
+	right: 0;
+	height: 50%;
+	overflow: hidden;
+	backface-visibility: hidden;
+	box-shadow: inset 0 0 0 1px var(--sfl-rim), inset 0 0 0.12em rgba(0, 0, 0, 0.25);
+}
+.sfl-top, .sfl-flap-top { top: 0; background: var(--sfl-top); border-radius: 0.06em 0.06em 0 0; transform-origin: 50% 100%; }
+.sfl-bot, .sfl-flap-bot { bottom: 0; background: var(--sfl-bot); border-radius: 0 0 0.06em 0.06em; transform-origin: 50% 0; }
+
+/* the glyph is cell-high, so each half shows one half of it */
+.sfl-ch {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 200%;
+	display: grid;
+	place-items: center;
+	font-size: 0.86em;
+}
+.sfl-bot .sfl-ch, .sfl-flap-bot .sfl-ch { top: -100%; }
+
+.sfl-flap { z-index: 3; }
+.sfl-flap::after { content: ""; position: absolute; inset: 0; background: var(--sfl-shade); opacity: 0; }
+.sfl-flap-top { animation: sfl-fall calc(var(--sfl-ms) * 0.5) cubic-bezier(0.5, 0, 1, 0.7) both; }
+.sfl-flap-top::after { animation: sfl-dim-in calc(var(--sfl-ms) * 0.5) linear both; }
+.sfl-flap-bot { animation: sfl-rise calc(var(--sfl-ms) * 0.5) cubic-bezier(0, 0.3, 0.4, 1) calc(var(--sfl-ms) * 0.5) both; }
+.sfl-flap-bot::after { animation: sfl-dim-out calc(var(--sfl-ms) * 0.5) linear calc(var(--sfl-ms) * 0.5) both; }
+
+@keyframes sfl-fall { from { transform: rotateX(0deg); } to { transform: rotateX(-90deg); } }
+@keyframes sfl-rise { from { transform: rotateX(90deg); } to { transform: rotateX(0deg); } }
+@keyframes sfl-dim-in { from { opacity: 0; } to { opacity: 0.5; } }
+@keyframes sfl-dim-out { from { opacity: 0.5; } to { opacity: 0; } }
+
+.sfl-sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sfl-flap { display: none; }
+}

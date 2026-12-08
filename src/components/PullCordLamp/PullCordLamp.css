@@ -1,0 +1,187 @@
+/* 1em = a tenth of the shade width (set inline from the size prop). */
+.pcl {
+	--pcl-shade: #2c3138;
+	--pcl-metal: #3d434c;
+	--pcl-cord: #9aa0a8;
+	--pcl-bead: #c8a36b;
+	--pcl-focus: #4c8dff;
+	position: relative;
+	display: inline-block;
+	width: 10em;
+	height: 13.25em;
+	flex: none;
+	vertical-align: top;
+}
+
+.pcl-lamp {
+	position: absolute;
+	inset: 0 0 auto;
+	width: 10em;
+	height: 8.333em;
+	overflow: visible;
+}
+
+.pcl-wire {
+	stroke: var(--pcl-metal);
+	stroke-width: 2;
+}
+.pcl-cap {
+	fill: var(--pcl-metal);
+}
+.pcl-shade {
+	fill: var(--pcl-shade);
+}
+.pcl-shine {
+	fill: none;
+	stroke: #fff;
+	stroke-opacity: 0.14;
+	stroke-width: 2.5;
+	stroke-linecap: round;
+}
+
+/* Light parts: fast on, slow fade off like a cooling filament. */
+.pcl-lip,
+.pcl-bulb {
+	transition: fill 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pcl-lip {
+	fill: #0d0f12;
+}
+.pcl-bulb {
+	fill: #d8d2c4;
+}
+.pcl-halo,
+.pcl-cone {
+	position: absolute;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 450ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pcl-halo {
+	left: 5em;
+	top: 7.75em;
+	width: 9em;
+	height: 9em;
+	translate: -50% -50%;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, color-mix(in srgb, var(--pcl-light) 70%, transparent), transparent);
+}
+.pcl-cone {
+	left: 5em;
+	top: 7.6em;
+	width: 28em;
+	height: 24em;
+	translate: -50% 0;
+	clip-path: polygon(36.3% 0, 63.7% 0, 100% 100%, 0 100%);
+	background: radial-gradient(
+		ellipse 55% 100% at 50% 0,
+		color-mix(in srgb, var(--pcl-light) 45%, transparent),
+		color-mix(in srgb, var(--pcl-light) 12%, transparent) 55%,
+		transparent
+	);
+}
+
+.pcl[data-on="true"] .pcl-lip {
+	fill: color-mix(in srgb, var(--pcl-light) 75%, #fff);
+}
+.pcl[data-on="true"] .pcl-bulb {
+	fill: color-mix(in srgb, var(--pcl-light) 40%, #fff);
+}
+.pcl[data-on="true"] .pcl-halo,
+.pcl[data-on="true"] .pcl-cone {
+	opacity: 1;
+}
+.pcl[data-on="true"] :is(.pcl-lip, .pcl-bulb) {
+	transition-duration: 120ms;
+}
+.pcl[data-on="true"] :is(.pcl-halo, .pcl-cone) {
+	transition-duration: 120ms;
+}
+
+/* Cord hangs from just under the lip, right of the bulb; JS rotates it from the top. */
+.pcl-cord {
+	position: absolute;
+	left: 6.167em;
+	top: 7.75em;
+	width: 0;
+	height: 0;
+	transform-origin: 0 0;
+}
+.pcl-string {
+	position: absolute;
+	left: -0.075em;
+	top: 0;
+	width: max(1px, 0.15em);
+	height: 4.5em;
+	border-radius: 1px;
+	background: var(--pcl-cord);
+	transform-origin: 50% 0;
+}
+
+/* The button is the 44px hit area; ::before is the visible bead. */
+.pcl-bead {
+	position: absolute;
+	left: 0;
+	top: 4.5em;
+	width: max(44px, 2.6em);
+	height: max(44px, 2.6em);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	cursor: grab;
+	touch-action: none;
+	-webkit-tap-highlight-color: transparent;
+	transform: translate(-50%, -50%);
+}
+.pcl-bead:active {
+	cursor: grabbing;
+}
+.pcl-bead::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: max(8px, 1.3em);
+	height: max(8px, 1.3em);
+	margin: calc(max(8px, 1.3em) / -2) 0 0 calc(max(8px, 1.3em) / -2);
+	border-radius: 50%;
+	background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--pcl-bead) 45%, #fff), var(--pcl-bead) 55%, color-mix(in srgb, var(--pcl-bead) 60%, #000));
+	box-shadow: 0 0.15em 0.3em rgb(0 0 0 / 0.3);
+	transition:
+		transform 120ms cubic-bezier(0.23, 1, 0.32, 1),
+		box-shadow 160ms ease;
+}
+.pcl-bead:active::before {
+	transform: scale(0.9);
+}
+.pcl-bead:focus-visible {
+	outline: none;
+}
+.pcl-bead:focus-visible::before {
+	box-shadow:
+		0 0 0 2px Canvas,
+		0 0 0 4px var(--pcl-focus);
+}
+/* Pulled far enough: let go now and it clicks. */
+.pcl[data-armed="true"] .pcl-bead::before {
+	box-shadow:
+		0 0 0 0.3em color-mix(in srgb, var(--pcl-light) 55%, transparent),
+		0 0.15em 0.3em rgb(0 0 0 / 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pcl-bead::before {
+		transition: box-shadow 160ms ease;
+	}
+	.pcl-bead:active::before {
+		transform: none;
+	}
+}
+
+@media (forced-colors: active) {
+	.pcl-bead::before {
+		background: ButtonText;
+	}
+}

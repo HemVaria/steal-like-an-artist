@@ -1,0 +1,91 @@
+.pst {
+	--pst-ease: cubic-bezier(0.23, 1, 0.32, 1);
+	position: relative;
+	display: inline-block;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+	cursor: grab;
+	transform: rotate(var(--pst-rot, 0deg));
+	transition: transform 460ms var(--pst-ease), opacity 460ms var(--pst-ease);
+}
+.pst[data-grab] { cursor: grabbing; }
+.pst:focus-visible { outline: 2px solid #2f6bff; outline-offset: 6px; border-radius: 26px; }
+
+/* floats away once peeled off */
+.pst[data-off] {
+	pointer-events: none;
+	opacity: 0;
+	transform: translate(var(--pst-ox, 0), var(--pst-oy, 0)) rotate(calc(var(--pst-rot, 0deg) + 10deg));
+}
+.pst[data-off="gone"] { visibility: hidden; }
+
+/* every shape below is cut out first, then this paints one soft shadow around the lot */
+.pst-shadow {
+	position: relative;
+	filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.22));
+}
+.pst-face {
+	background: #fff;
+	border-radius: 22px;
+	padding: 10px;
+}
+.pst-art {
+	display: grid;
+	place-items: center;
+	border-radius: 14px;
+	overflow: hidden;
+}
+
+.pst-flapwrap {
+	position: absolute;
+	inset: 0;
+	display: none;
+	pointer-events: none;
+	filter: drop-shadow(0 8px 7px rgba(0, 0, 0, 0.3));
+}
+.pst[data-peeling] .pst-flapwrap { display: block; }
+.pst-flap {
+	position: absolute;
+	inset: 0;
+	transform-origin: 0 0;
+	border-radius: 22px;
+	overflow: hidden;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(0, 0, 0, 0.05)), var(--pst-back, #e6e8ec);
+}
+.pst-sheen {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 600px;
+	height: 600px;
+	background: linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0, rgba(0, 0, 0, 0) 120px, rgba(255, 255, 255, 0.45) 250px, rgba(0, 0, 0, 0.1) 300px, rgba(0, 0, 0, 0) 301px);
+}
+
+/* hover hint: a little corner curl */
+.pst-curl {
+	position: absolute;
+	width: 24px;
+	height: 24px;
+	opacity: 0;
+	transform: scale(0.4);
+	pointer-events: none;
+	background: linear-gradient(135deg, rgba(255, 255, 255, 0.6), rgba(0, 0, 0, 0.08)), var(--pst-back, #e6e8ec);
+	transition: transform 180ms var(--pst-ease), opacity 180ms var(--pst-ease);
+}
+.pst[data-corner="bottom-right"] .pst-curl { right: 4px; bottom: 4px; transform-origin: 100% 100%; clip-path: polygon(0 100%, 100% 0, 0 0); }
+.pst[data-corner="bottom-left"] .pst-curl { left: 4px; bottom: 4px; transform-origin: 0 100%; clip-path: polygon(100% 100%, 0 0, 100% 0); }
+.pst[data-corner="top-right"] .pst-curl { right: 4px; top: 4px; transform-origin: 100% 0; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.pst[data-corner="top-left"] .pst-curl { left: 4px; top: 4px; transform-origin: 0 0; clip-path: polygon(100% 0, 0 100%, 100% 100%); }
+
+@media (hover: hover) and (pointer: fine) {
+	.pst:hover:not([data-peeling]):not([data-off]) .pst-curl { opacity: 1; transform: scale(1); }
+}
+.pst:focus-visible:not([data-peeling]) .pst-curl { opacity: 1; transform: scale(1); }
+.pst[data-peeling] .pst-curl { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.pst, .pst[data-off] { transition: none; }
+	.pst-curl { display: none; }
+}

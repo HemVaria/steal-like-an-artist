@@ -1,0 +1,98 @@
+/* Instant photo: square window, white frame, thick bottom border for a caption. */
+.dph {
+	--dph-w: 300px;
+	--dph-paper: #f7f5ef;
+	--dph-ink: #2b2a33;
+	position: relative;
+	width: min(var(--dph-w), 100%);
+	container-type: inline-size; /* caption sizes follow the photo's width */
+}
+.dph[data-held] { z-index: 2; }
+
+.dph-card {
+	transform: rotate(var(--dph-tilt, -2deg));
+	transform-origin: 50% 45%;
+	will-change: transform;
+	outline: none;
+}
+.dph[data-live] .dph-card {
+	cursor: grab;
+	touch-action: none; /* the photo is grabbable; scroll around it on touch */
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+.dph[data-held] .dph-card { cursor: grabbing; }
+.dph-card:focus-visible .dph-frame { outline: 2px solid #2f6bff; outline-offset: 4px; }
+
+.dph-frame {
+	margin: 0;
+	padding: 6% 6% 0;
+	border-radius: 3px;
+	background: var(--dph-paper);
+	/* light paper grain from two soft gradients, no image */
+	background-image:
+		radial-gradient(120% 80% at 20% 0%, #ffffff 0%, transparent 60%),
+		linear-gradient(180deg, transparent 70%, #ece8de 100%);
+	box-shadow:
+		0 1px 1px rgba(30, 24, 16, 0.08),
+		0 2px 4px rgba(30, 24, 16, 0.08),
+		0 14px 28px -12px rgba(30, 24, 16, 0.35);
+	transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Lifted off the table while held. */
+.dph[data-held] .dph-frame {
+	transform: scale(1.03);
+	box-shadow:
+		0 1px 1px rgba(30, 24, 16, 0.08),
+		0 6px 10px rgba(30, 24, 16, 0.1),
+		0 30px 48px -16px rgba(30, 24, 16, 0.42);
+}
+
+.dph-window {
+	position: relative;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background: #3b4441;
+}
+.dph-img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+/* The undeveloped blank: murky grey-brown fading into teal. */
+.dph-murk {
+	position: absolute;
+	inset: 0;
+	opacity: 0;
+	background:
+		radial-gradient(90% 70% at 30% 25%, rgba(110, 100, 82, 0.55), transparent 70%),
+		linear-gradient(160deg, #4b463c 0%, #3c4744 55%, #2c3838 100%);
+}
+/* Recessed edge + faint gloss on the emulsion. */
+.dph-sheen {
+	position: absolute;
+	inset: 0;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14), inset 0 1px 3px rgba(0, 0, 0, 0.35);
+	background: linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 38%);
+	pointer-events: none;
+}
+
+.dph-caption {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 24cqi;
+	padding: 4px 8px;
+	color: var(--dph-ink);
+	font-family: "Bradley Hand", "Segoe Print", "Chalkboard SE", cursive;
+	font-size: max(12px, 6.8cqi);
+	line-height: 1.15;
+	text-align: center;
+	transform: rotate(-1.2deg);
+	overflow-wrap: anywhere;
+}
+/* No caption: keep the thick bottom border anyway. */
+.dph-frame:not(:has(.dph-caption)) { padding-bottom: 24%; }
